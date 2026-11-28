@@ -72,10 +72,14 @@ a{text-decoration:none}
 <script>
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box = document.getElementById("quizzes");
+const gnq=new URLSearchParams(location.search),gnroom=gnq.get("night"),gnround=gnq.get("round"),gnsecret=new URLSearchParams(location.hash.slice(1)).get("gn");
+const gnSuffix=/^[A-Za-z0-9_-]{22}$/.test(gnroom||"")&&/^[0-9a-f]{16}$/.test(gnround||"")&&/^[A-Za-z0-9_-]{32}$/.test(gnsecret||"")?"&night="+encodeURIComponent(gnroom)+"&round="+encodeURIComponent(gnround)+"#gn="+encodeURIComponent(gnsecret):"";
+if(gnSuffix){document.querySelector(".intro > a").href="https://games-library.migsousa2.workers.dev/night?room="+encodeURIComponent(gnroom)+"&host=1";document.querySelector(".lede").textContent="Choose tonight's quiz. Your Game Night teams will follow automatically.";}
+
 fetch("quizzes/index.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   const qs = d.quizzes || [];
   if (!qs.length) { box.innerHTML = '<p style="color:var(--iv2)">No quizzes yet.</p>'; return; }
-  box.innerHTML = qs.map(q => `<article class="quiz"><div><h3>${esc(q.title)}</h3><p>${esc(q.description)}</p><small>${esc(q.meta || "")}</small></div>${q.status === "ready" ? `<a class="btn pri" href="play.html?quiz=${encodeURIComponent(q.id)}" aria-label="Host ${esc(q.title)}">Host this quiz</a>` : '<span class="soon">In preparation</span>'}</article>`).join("");
+  box.innerHTML = qs.map(q => `<article class="quiz"><div><h3>${esc(q.title)}</h3><p>${esc(q.description)}</p><small>${esc(q.meta || "")}</small></div>${q.status === "ready" ? `<a class="btn pri" href="play.html?quiz=${encodeURIComponent(q.id)}${esc(gnSuffix)}" aria-label="Host ${esc(q.title)}">Host this quiz</a>` : '<span class="soon">In preparation</span>'}</article>`).join("");
 }).catch(() => { box.innerHTML = '<p style="color:var(--iv2)">The quiz list could not be loaded. Reload the page to try again.</p>'; });
 document.getElementById("jf").addEventListener("submit", e => {
   e.preventDefault();

@@ -488,6 +488,45 @@ let confirmReset = false;
 let toast = "";
 let ready = false;
 
+
+/* Game Night bridge: private per-round capabilities; no host or lobby token in shared quiz state. */
+const GN_URL="https://games-library.migsousa2.workers.dev";
+const gnQ=new URLSearchParams(location.search),gnRoom=gnQ.get("night"),gnRound=gnQ.get("round");
+let GN=null,gnWaiting=false,gnRetry=0;
+if(/^[A-Za-z0-9_-]{22}$/.test(gnRoom||"")&&/^[0-9a-f]{16}$/.test(gnRound||"")){
+  const storage="pq:gn:"+gnRoom+":"+gnRound+":"+(gnQ.has("play")?"player":"host");
+  try{const secret=new URLSearchParams(location.hash.slice(1)).get("gn");
+    if(/^[A-Za-z0-9_-]{32}$/.test(secret||"")){GN={room:gnRoom,round:gnRound,secret,captain:gnQ.get("captain")==="1",group:gnQ.get("group")||""};sessionStorage.setItem(storage,JSON.stringify(GN));history.replaceState(null,"",location.pathname+location.search);}
+    else GN=JSON.parse(sessionStorage.getItem(storage)||"null");
+  }catch(e){}
+}
+function gnSaveKey(){return GN&&role==="host"?"pq:gnquiz:"+GN.room+":"+GN.round+":"+quizId:"pq:"+quizId}
+async function gnCall(data){const r=await fetch(GN_URL+"/api/night/bridge?room="+encodeURIComponent(GN.room),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),cache:"no-store"});const d=await r.json();if(!r.ok)throw Error(d.error||"Game Night bridge unavailable");return d}
+async function gnHostCode(){if(!GN||role!=="host")return;try{await gnCall({action:"code",token:GN.secret,code})}catch(e){console.warn("Game Night code sync:",e.message);setTimeout(gnHostCode,5000)}}
+async function gnHello(conn,m){
+  if(!GN||typeof m.nightPass!=="string"){conn.send({t:"nope"});return}
+  try{
+    const p=await gnCall({action:"verify",token:GN.secret,pass:m.nightPass});
+    let team=S.teams.find(t=>t.gnGroup===p.group);
+    if(!team&&p.captain&&m.name){
+      const name=String(m.name).trim().slice(0,32);
+      if(!name||S.teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){conn.send({t:"nope"});return}
+      commit(s=>s.teams.push({id:uid(),name,joker:null,logo:okLogo(m.logo)?m.logo:null,gnGroup:p.group}));
+      team=S.teams.find(t=>t.gnGroup===p.group);
+    }
+    if(!team){conn.send({t:"night-wait",captain:p.captain});return}
+    conn._tid=team.id;conn._gnCaptain=!!p.captain;
+    conn.send({t:"welcome",teamId:team.id,answers:p.captain?ANS[team.id]||{}:{}});
+  }catch(e){conn.send({t:"nope"})}
+}
+function gnFollow(){
+  if(!GN||role!=="player")return;
+  const tick=async()=>{try{const d=await gnCall({action:"player-status",pass:GN.secret});if(!d.active||d.code!==code){location.replace(GN_URL+"/night?room="+encodeURIComponent(GN.room)+"&play=1");return}}catch(e){}setTimeout(tick,document.hidden?10000:3000)};
+  tick();
+  if(!GN.captain)setInterval(()=>{if(!me&&Net.status==="live")Net.send({t:"hello"})},2500);
+}
+function gnBack(){if(!GN)return;const a=document.createElement("a");a.href=GN_URL+"/night?room="+encodeURIComponent(GN.room)+(role==="host"?"&host=1":"&play=1");a.textContent="← Game Night lobby";a.style.cssText="position:fixed;bottom:8px;left:8px;z-index:9999;padding:7px 11px;background:#11112b;color:#e6c65a;border:1px solid #a78c45;font:14px system-ui;text-decoration:none";document.body.append(a)}
+
 function normalise(d) {
   const b = defaultState();
   const o = Object.assign(b, d || {});
@@ -735,6 +774,7 @@ const Net = {
   },
   hi() { this.send({ t: "hi" }); },
   send(m) {
+    if(GN&&role==="player"&&m.t==="hello")m={...m,nightPass:GN.secret};
     const env = { f: this.id, to: "host", m };
     let any = false;
     try { if (this.bc) { this.bc.postMessage(env); } } catch (e) {}
@@ -748,7 +788,7 @@ const Net = {
     const wasLive = this.status === "live";
     this.lastMsg = Date.now(); this.set("live");
     if (m.now) clockSkew = m.now - Date.now();
-    if (!wasLive && role === "player" && me) this.send({ t: "hello", teamId: me.teamId });
+    if (!wasLive && role === "player" && (me||(GN&&!GN.captain))) this.send({ t: "hello", teamId: me?.teamId });
     if (m.t === "state") { if (!m.s || (m.s.rev || 0) < this.lastRev) return; this.lastRev = m.s.rev || 0; onState(m.s); }
     else if (m.t === "welcome" && role === "player") {
       me = { teamId: m.teamId }; joining = false; joinError = "";
@@ -757,7 +797,7 @@ const Net = {
       Object.keys(MY).forEach(ri => Object.keys(MY[ri]).forEach(qi => { if (MY[ri][qi] && (!theirs[ri] || theirs[ri][qi] !== MY[ri][qi])) this.send({ t: "ans", round: +ri, qi: +qi, text: MY[ri][qi] }); }));
       Object.keys(theirs).forEach(ri => Object.keys(theirs[ri]).forEach(qi => { MY[ri] = MY[ri] || {}; if (!MY[ri][qi]) MY[ri][qi] = theirs[ri][qi]; }));
       render();
-    } else if (m.t === "nope") { joining = false; joinError = "Could not join. Check the team name and try again."; render(); }
+    } else if (m.t === "night-wait") { joining=false;gnWaiting=true;joinError=m.captain?"Choose your quiz name and logo.":"Waiting for your captain to create the quiz team.";render(); } else if (m.t === "nope") { joining = false; joinError = "Could not join. Check the team name and try again."; render(); }
     else if (m.t === "jack") { if (!m.ok) { joinError = "Too late for a joker on that round."; render(); setTimeout(() => { joinError = ""; render(); }, 3000); } }
     else if (m.t === "ack") { ST[m.round + "-" + m.qi] = m.ok ? "saved" : "closed"; setStatus(m.round, m.qi); }
   }
@@ -774,7 +814,7 @@ async function onState(s) {
   render();
 }
 function saveHost() {
-  try { localStorage.setItem("pq:" + quizId, JSON.stringify({ code, state: S, ans: ANS, marks: MARKS })); } catch (e) {}
+  try { localStorage.setItem(gnSaveKey(), JSON.stringify({ code, state: S, ans: ANS, marks: MARKS })); } catch (e) {}
 }
 function commit(fn, quiet) {
   if (role !== "host") return;
@@ -805,6 +845,8 @@ function answerOpen(ri, qi) {
 }
 function handleHostMsg(conn, m) {
   if (!m || typeof m !== "object") return;
+  if (GN&&m.t==="hello"){gnHello(conn,m);return}
+  if(GN&&["joker","logo","ans"].includes(m.t)&&!conn._gnCaptain){return}
   if (m.t === "hello") {
     let id = null;
     if (m.teamId && S.teams.find(t => t.id === m.teamId)) id = m.teamId;
@@ -1495,9 +1537,13 @@ function jokerCard(team) {
 function playerHTML() {
   const head = `<div class="phead"><div class="mark">${esc(BANK.title)}</div><div class="tm">Room ${esc(code)}</div></div>`;
   const err = joinError ? `<p class="note" role="alert" style="color:#e58f8f;margin-top:10px">${esc(joinError)}</p>` : "";
+  if(GN&&!GN.captain){
+    const tm=me&&teamOf(me.teamId);
+    return '<div class="player">'+head+'<section class="frame" style="padding:20px"><h2 class="ph2">'+esc(tm?tm.name:GN.group)+'</h2><p class="note">'+(tm?'Your captain submits the team answers. Follow the TV and discuss together.':'Waiting for your captain to choose the quiz name and draw its logo.')+'</p>'+(tm?logoHTML(tm,"lg"):'')+'</section>'+ (tm?'<section class="frame psc" style="padding:16px"><h3>Scores</h3>'+standings(S.shown).map(r=>'<div class="srow num '+(r.id===me.teamId?'me':'')+'"><span class="rk">'+r.rank+'</span><span class="tn">'+logoHTML(teamOf(r.id))+esc(r.name)+'</span><span class="tt">'+r.total+'</span></div>').join("")+'</section>':'')+'</div>';
+  }
   if (!me) {
-    const list = S.teams.map(t => `<button class="btn tpick" data-pj="${t.id}">${logoHTML(t)}<span>${esc(t.name)}</span></button>`).join("");
-    return `<div class="player">${head}<section class="frame" style="padding:20px"><h2 class="ph2">Start your team</h2><p class="note">Pick a fun name and draw your team logo together. One phone per team.</p>
+    const list = GN?"":S.teams.map(t => `<button class="btn tpick" data-pj="${t.id}">${logoHTML(t)}<span>${esc(t.name)}</span></button>`).join("");
+    return `<div class="player">${head}<section class="frame" style="padding:20px"><h2 class="ph2">Start your team</h2><p class="note">${GN?"You are the captain of "+esc(GN.group)+". Choose any name and draw the team logo; your teammates join automatically.":"Pick a fun name and draw your team logo together. One phone per team."}</p>
       <label class="lbl" for="pname" style="margin-top:12px">Team name</label>
       <div class="row"><input class="inp sp" id="pname" data-fk="pname" maxlength="32" autocomplete="off" placeholder="Quiz Khalifa" value="${esc(PNAME)}"><button class="btn" data-psug>${ic("plus")}Suggest one</button></div>
       <label class="lbl" style="margin-top:16px">Team logo <span style="color:var(--iv3)">(draw with your finger)</span></label>${padHTML()}
@@ -1505,7 +1551,7 @@ function playerHTML() {
       ${list ? `<section class="frame" style="padding:20px"><h2 class="ph2">Already joined?</h2><p class="note">Rejoin your team on this phone.</p><div class="teampick">${list}</div></section>` : ""}</div>`;
   }
   const team = teamOf(me.teamId);
-  const top = `<div class="phead"><div class="pteam">${logoHTML(team)}<span>${esc(team ? team.name : "")}</span></div><div class="row"><button class="btn sm" data-plogo>${team && team.logo ? "Edit logo" : "Draw logo"}</button><button class="btn sm" data-pleave>Change team</button></div></div>`;
+  const top = `<div class="phead"><div class="pteam">${logoHTML(team)}<span>${esc(team ? team.name : "")}</span></div><div class="row"><button class="btn sm" data-plogo>${team && team.logo ? "Edit logo" : "Draw logo"}</button>${GN?"":`<button class="btn sm" data-pleave>Change team</button>`}</div></div>`;
   if (padOpen || (team && !team.logo && !logoSkip && S.live.round < 0)) {
     return `<div class="player">${head}${top}<section class="frame" style="padding:20px"><h2 class="ph2">Draw your team logo</h2><p class="note">It appears next to your name on the scoreboard.</p>${padHTML()}
       <div class="row" style="margin-top:16px"><button class="btn pri" data-psave>Save logo</button><button class="btn" data-pskip>${padOpen ? "Cancel" : "Skip for now"}</button></div>${err}</section></div>`;
@@ -1591,16 +1637,16 @@ function render() {
   const qz = q.get("quiz");
   if (room) {
     code = room; role = q.get("play") ? "player" : "board";
-    if (role === "player") { try { me = JSON.parse(localStorage.getItem("pq:me:" + room)); MY = JSON.parse(localStorage.getItem("pq:my:" + room)) || {}; } catch (e) { me = null; MY = {}; } }
-    render(); Net.board(room); return;
+    if (role === "player") { try { me = JSON.parse(localStorage.getItem("pq:me:" + room)); MY = JSON.parse(localStorage.getItem("pq:my:" + room)) || {}; } catch (e) { me = null; MY = {}; } if(GN&&!GN.captain)MY={}; }
+    render(); Net.board(room); gnBack();gnFollow();return;
   }
   if (qz) {
     try { await ensureQuiz(qz); } catch (e) { return message("Quiz not found", "Check the link, or pick a quiz from the list.", '<a class="btn" href="index.html" style="margin-top:12px">All quizzes</a>'); }
     role = "host"; quizId = qz; ready = true;
-    let saved = null; try { saved = JSON.parse(localStorage.getItem("pq:" + qz)); } catch (e) {}
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(gnSaveKey())); } catch (e) {}
     if (saved && saved.code && saved.state) { code = saved.code; S = normalise(saved.state); ANS = saved.ans || {}; MARKS = saved.marks || {}; } else { code = newCode(); S = defaultState(); }
     S.quizId = qz; tab = S.live.round < 0 ? "teams" : "run";
-    saveHost(); Net.host(code); render(); return;
+    saveHost(); Net.host(code); render();gnBack();gnHostCode();return;
   }
   location.replace("index.html");
 })();

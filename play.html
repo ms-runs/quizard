@@ -502,7 +502,7 @@ if(/^[A-Za-z0-9_-]{22}$/.test(gnRoom||"")&&/^[0-9a-f]{16}$/.test(gnRound||"")){
 }
 function gnSaveKey(){return GN&&role==="host"?"pq:gnquiz:"+GN.room+":"+GN.round+":"+quizId:"pq:"+quizId}
 async function gnCall(data){const r=await fetch(GN_URL+"/api/night/bridge?room="+encodeURIComponent(GN.room),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),cache:"no-store"});const d=await r.json();if(!r.ok)throw Error(d.error||"Game Night bridge unavailable");return d}
-async function gnHostCode(){if(!GN||role!=="host")return;try{await gnCall({action:"code",token:GN.secret,code})}catch(e){console.warn("Game Night code sync:",e.message);setTimeout(gnHostCode,5000)}}
+async function gnHostCode(){if(!GN||role!=="host")return;try{await gnCall({action:"code",token:GN.secret,code})}catch(e){console.warn("Game Night code sync:",e.message);if(e.message!=="Quiz connection expired.")setTimeout(gnHostCode,5000)}}
 async function gnHello(conn,m){
   if(!GN||typeof m.nightPass!=="string"){conn.send({t:"nope"});return}
   try{
@@ -523,7 +523,7 @@ function gnFollow(){
   if(!GN||role!=="player")return;
   const tick=async()=>{try{const d=await gnCall({action:"player-status",pass:GN.secret});if(!d.active||d.code!==code){location.replace(GN_URL+"/night?room="+encodeURIComponent(GN.room)+"&play=1");return}}catch(e){}setTimeout(tick,document.hidden?10000:3000)};
   tick();
-  if(!GN.captain)setInterval(()=>{if(!me&&Net.status==="live")Net.send({t:"hello"})},2500);
+  setInterval(()=>{if(!me&&Net.status==="live"&&!joining&&(!GN.captain||gnWaiting===false))Net.send({t:"hello"})},3000);
 }
 function gnBack(){if(!GN)return;const a=document.createElement("a");a.href=GN_URL+"/night?room="+encodeURIComponent(GN.room)+(role==="host"?"&host=1":"&play=1");a.textContent="← Game Night lobby";a.style.cssText="position:fixed;bottom:8px;left:8px;z-index:9999;padding:7px 11px;background:#11112b;color:#e6c65a;border:1px solid #a78c45;font:14px system-ui;text-decoration:none";document.body.append(a)}
 
@@ -788,7 +788,7 @@ const Net = {
     const wasLive = this.status === "live";
     this.lastMsg = Date.now(); this.set("live");
     if (m.now) clockSkew = m.now - Date.now();
-    if (!wasLive && role === "player" && (me||(GN&&!GN.captain))) this.send({ t: "hello", teamId: me?.teamId });
+    if (!wasLive && role === "player" && (me||GN)) this.send({ t: "hello", teamId: me?.teamId });
     if (m.t === "state") { if (!m.s || (m.s.rev || 0) < this.lastRev) return; this.lastRev = m.s.rev || 0; onState(m.s); }
     else if (m.t === "welcome" && role === "player") {
       me = { teamId: m.teamId }; joining = false; joinError = "";
@@ -1373,7 +1373,7 @@ document.addEventListener("click", e => {
   if (role !== "host") return;
   const t = e.target.closest("button"); if (!t) return;
   const d = t.dataset;
-  if (d.act) { if (d.act === "next") A.next(); else if (d.act === "openIntro") A.openIntro(); else if (d.act === "resumeIntro") A.resumeIntro(); else if (d.act === "back") A.back(); else if (d.act === "reveal") A.reveal(); else if (d.act === "toggleScores") A.toggleScores(); else if (d.act === "revealHalf") A.revealHalf(); else if (d.act === "rnext") A.rnext(); else if (d.act === "rback") A.rback(); else if (d.act === "exitReview") A.exitReview(); else if (d.act === "toggleRules") A.toggleRules(); else if (d.act === "review") A.startReview(d.ph); else if (d.act === "fillmarks") fillMarks(d.ph); else if (d.act === "revealFinal") A.revealFinal(); else if (d.act === "toggleJoin") A.toggleJoin(); else if (d.act === "usemarks") useMarks(+d.ri); else if (d.act === "timer1") A.timer(true); else if (d.act === "timer0") A.timer(false); else if (d.act === "newroom") { code = newCode(); saveHost(); Net.host(code); render(); } return; }
+  if (d.act) { if (d.act === "next") A.next(); else if (d.act === "openIntro") A.openIntro(); else if (d.act === "resumeIntro") A.resumeIntro(); else if (d.act === "back") A.back(); else if (d.act === "reveal") A.reveal(); else if (d.act === "toggleScores") A.toggleScores(); else if (d.act === "revealHalf") A.revealHalf(); else if (d.act === "rnext") A.rnext(); else if (d.act === "rback") A.rback(); else if (d.act === "exitReview") A.exitReview(); else if (d.act === "toggleRules") A.toggleRules(); else if (d.act === "review") A.startReview(d.ph); else if (d.act === "fillmarks") fillMarks(d.ph); else if (d.act === "revealFinal") A.revealFinal(); else if (d.act === "toggleJoin") A.toggleJoin(); else if (d.act === "usemarks") useMarks(+d.ri); else if (d.act === "timer1") A.timer(true); else if (d.act === "timer0") A.timer(false); else if (d.act === "newroom") { code = newCode(); saveHost(); Net.host(code); render();gnHostCode(); } return; }
   if (d.tab) { tab = d.tab; if (d.sr !== undefined) scoreRound = +d.sr; return render(); }
   if (d.start !== undefined) { A.start(+d.start); return; }
   if (d.go !== undefined) return A.go(+d.go);

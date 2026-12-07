@@ -41,6 +41,13 @@
       "description": "A playful, challenging picture-led quiz: cats, dogs, strange objects, geography, sport, British wildlife, difficult logos, rare birds, flags, macro mysteries, lyrics and a secret connection.",
       "meta": "12 rounds · 60 questions + 1 secret bonus · 30 images",
       "status": "ready"
+    },
+    {
+      "id": "miguel-special",
+      "title": "Miguel’s Special Quiz",
+      "description": "An unnecessarily detailed exploration of things Miguel finds interesting.",
+      "meta": "8 rounds · 48 points · Swiss Grid",
+      "status": "ready"
     }
   ]
 }

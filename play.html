@@ -418,6 +418,36 @@ img.tlogo{font-size:1em;width:1.7em;height:1.7em}
 @media (prefers-reduced-motion:reduce){.rlist.anim li{animation:none}}
 .rulesc .how b{font-size:clamp(16px,1.6vw,26px)}
 .rulesc .how li span:not(.hn){font-size:clamp(13px,1.15vw,18px)}
+/* Swiss Grid — scoped to Miguel's quiz */
+body.theme-swiss{--bg:#f8f7f4;--s1:#fff;--s2:#e9e9e7;--s3:#ddd;--gold:#d91024;--gold-hi:#b90016;--ivory:#101010;--iv2:#333;--iv3:#555;--line:#aaa;--line2:#ddd;--bad:#b00020;--f-d:Helvetica,Arial,sans-serif;--f-b:Helvetica,Arial,sans-serif;background:var(--bg);color:#101010}
+.theme-swiss .frame::before,.theme-swiss .frame::after{display:none}
+.theme-swiss .frame{border:0;background:transparent}
+.theme-swiss .bhead{border-bottom:2px solid #111;background:var(--bg)}
+.theme-swiss .mark{font-weight:800;letter-spacing:-.05em;display:flex;align-items:center;gap:14px}
+.theme-swiss .mark::before{content:"";display:inline-block;width:1.3em;height:1.3em;background:#d91024;flex:none}
+.theme-swiss .eyebrow{color:white;background:#d91024;display:table;padding:.25em .6em;letter-spacing:0;font-weight:700;text-transform:none}
+.theme-swiss .big,.theme-swiss .qtext,.theme-swiss .stand h2{font-weight:750;letter-spacing:-.045em;line-height:1.08}
+.theme-swiss .opts{grid-template-columns:1fr;gap:5px}
+.theme-swiss .opts li{background:#e9e9e7;border:0;padding:0;gap:16px;font-weight:700;min-height:44px}
+.theme-swiss .opts li b{background:#0755a5;color:#fff;align-self:stretch;display:grid;place-items:center;min-width:2.7em;padding:8px}
+.theme-swiss .opts li span{padding:8px 12px 8px 0}
+.theme-swiss .opts.rev li.right{background:#d7eadb;outline:2px solid #236b3b}
+.theme-swiss .opts.rev li.right b{background:#236b3b}
+.theme-swiss .opts.rev li.wrong{opacity:.45}
+.theme-swiss .choice{border:0;border-radius:0;background:#e9e9e7;color:#111;padding:0;gap:12px;font-weight:700}
+.theme-swiss .choice b{background:#0755a5;color:#fff;padding:14px;align-self:stretch;display:grid;place-items:center}
+.theme-swiss .choice[aria-pressed=true]{background:#d91024;color:#fff}
+.theme-swiss .choice[aria-pressed=true] b{background:#a90015;color:#fff}
+.theme-swiss .btn,.theme-swiss .inp,.theme-swiss .panel,.theme-swiss .jcard{border-radius:0;box-shadow:none}
+.theme-swiss .btn.pri{background:#d91024;color:#fff;border-color:#d91024}
+.theme-swiss .vis{background:#fff;border:1px solid #ddd;width:clamp(180px,30vw,480px)}
+.theme-swiss .vis.sm{width:100%;max-width:240px}
+.theme-swiss .mcqrow{gap:clamp(12px,2vw,32px)}
+.theme-swiss .fact-reveal{color:#222;border-color:#d91024;background:#eee}
+.theme-swiss .country-pair{display:grid;gap:8px}
+.theme-swiss .country-pair input{width:100%;background:white;color:#111;border:1px solid #777;padding:10px}
+.theme-swiss .country-pair label{font-weight:700}
+
 </style>
 </head>
 <body>
@@ -885,6 +915,8 @@ const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "
 function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let prev = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
 function suggest(r, q, text) {
   if (q.opts) return text === LET[q.c] ? 1 : 0;
+  if(q.countries){const parts=String(text||"").split("|").map(norm);return q.countries.reduce((n,c,i)=>n+(parts[i]===norm(c)?1:0),0);}
+  if(q.carBonus && /\b(car|automobile|vehicle|motorcar)\b/i.test(String(text||"")) && !/\b(not|never|didn.t)\b/i.test(String(text||""))) return 1;
   if (!text || q.closest || r.type === "picture" || r.type === "bonus" || r.type === "tiebreak") return 0;
   const t = norm(text); if (!t) return 0;
   const cands = [q.a.replace(/\s*\(.*\)\s*/g, ""), ...(q.acc || [])].map(norm).filter(Boolean);
@@ -914,8 +946,8 @@ function reviewHTML(ri) {
       let txt = (ANS[t.id] && ANS[t.id][ri] && ANS[t.id][ri][qi]) || "";
       if (q.opts && txt) { const ix = LET.indexOf(txt); txt = ix >= 0 && q.opts[ix] ? txt + ": " + q.opts[ix] : txt; }
       if (bonus) return `<td><span class="ansv">${esc(txt) || "·"}</span></td>`;
-      const defined = MARKS[t.id] && MARKS[t.id][ri] && MARKS[t.id][ri][qi] !== undefined; const eff = effMark(t.id, ri, qi);
-      return `<td><span class="ansv">${esc(txt) || "·"}</span><button class="btn sm mk ${defined ? "" : "s"} ${eff > 0 ? "pri" : ""}" data-mk="${t.id}|${ri}|${qi}" aria-label="Mark ${esc(t.name)} question ${qi + 1}">${eff}${per > 1 ? "/" + per : ""}</button></td>`;
+      const cap = q.points || per; const defined = MARKS[t.id] && MARKS[t.id][ri] && MARKS[t.id][ri][qi] !== undefined; const eff = effMark(t.id, ri, qi);
+      return `<td><span class="ansv">${esc(txt) || "·"}</span><button class="btn sm mk ${defined ? "" : "s"} ${eff > 0 ? "pri" : ""}" data-mk="${t.id}|${ri}|${qi}" aria-label="Mark ${esc(t.name)} question ${qi + 1}">${eff}${cap > 1 ? "/" + cap : ""}</button></td>`;
     }).join("");
     return `<tr><td>${esc(t.name)}</td>${cells}</tr>`;
   }).join("");
@@ -942,7 +974,7 @@ function useMarks(ri) {
   toast = "Scores filled from marks."; render();
 }
 function cycleMark(tid, ri, qi) {
-  const r = BANK.rounds[ri]; const per = r.type === "picture" ? 2 : 1; const cur = effMark(tid, ri, qi);
+  const r = BANK.rounds[ri]; const per = r.questions[qi].points || (r.type === "picture" ? 2 : 1); const cur = effMark(tid, ri, qi);
   MARKS[tid] = MARKS[tid] || {}; MARKS[tid][ri] = MARKS[tid][ri] || {}; MARKS[tid][ri][qi] = (cur + 1) % (per + 1);
   saveHost(); render();
 }
@@ -1054,7 +1086,7 @@ function stageHTML(ri0, s0) {
     }
     if (s.reveal && q.connection && q.revealCard) return `<section class="frame stage">${decoTop()}<img src="${esc(q.revealCard)}" alt="${esc(q.revealAlt || "Birthday reveal: the five answers are varieties of apple")}" style="display:block;width:100%;max-height:68vh;object-fit:contain"/><p class="rule">${esc(q.revealText || "Five correct answers — Fuji, Jazz, Empire, Gala and Ambrosia — are all apple varieties. Happy birthday!")}</p></section>`;
     const ans = s.reveal ? `<div class="ans"><small>Answer</small><b>${esc(q.a)}</b></div>` : "";
-    return `<section class="frame stage ${s.reveal ? "done" : ""}">${decoTop()}${eb(label)}<p class="qtext ${r.type === "bonus" ? "wide" : ""}">${esc(q.q)}</p>${photo}${ans}</section>`;
+    return `<section class="frame stage ${s.reveal ? "done" : ""}">${decoTop()}${eb(label)}<p class="qtext ${r.type === "bonus" ? "wide" : ""}">${esc(q.q)}</p>${q.vis ? visHTML(q,false,r,s.reveal,s.qi) : photo}${ans}</section>`;
   }
   if (s.t === "timer") {
     return `<section class="frame stage">${decoTop()}${eb("Bonus round", 1)}<div class="clock num" id="clock" data-secs="${s.secs}">${fmt(s.secs)}</div><p class="rule">${esc(r.rule)}</p></section>`;
@@ -1498,6 +1530,10 @@ function qlineHTML(r, ri, qi, past) {
     const ch = q.opts.map((o, i) => `<button class="choice" data-fk="c-${ri}-${qi}-${i}" data-pick="${ri}|${qi}|${LET[i]}" aria-pressed="${v === LET[i]}" ${open ? "" : "disabled"}><b>${LET[i]}</b><span>${esc(o)}</span></button>`).join("");
     return `<div class="qline ${open ? "" : "locked"}">${head}${visHTML(q, true, r, false, qi)}${txt}<div class="choices">${ch}</div>${st}</div>`;
   }
+  if(q.countries){
+    const vals=String(v).split("|"); const lid="countries-"+ri+"-"+qi;
+    return `<div class="qline ${past?"past":""}">${head}${visHTML(q,true,r,false,qi)}${txt}<div class="country-pair"><datalist id="${lid}">${["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czechia","Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"].map(n=>'<option value="'+esc(n)+'"></option>').join("")}</datalist>${["African country","European country"].map((n,i)=>`<label>${n}<input list="${lid}" data-country="${i}" ${open?"":"disabled"} value="${esc(vals[i]||"")}" placeholder="Start typing a country…" autocomplete="off"></label>`).join("")}<input type="hidden" data-pa="${ri}|${qi}" value="${esc(v)}"></div>${st}</div>`;
+  }
   const field = r.type === "bonus" ? `<textarea data-fk="a-${ri}-${qi}" data-pa="${ri}|${qi}" ${open ? "" : "disabled"} aria-label="${label}" placeholder="One station per line">${esc(v)}</textarea>` : `<input data-fk="a-${ri}-${qi}" data-pa="${ri}|${qi}" ${open ? "" : "disabled"} aria-label="${label}" autocomplete="off" autocapitalize="sentences" value="${esc(v)}" placeholder="${q.connection ? "What links the answers?" : ""}">`;
   return `<div class="qline ${past ? "past" : ""} ${q.connection ? "conn" : ""} ${open ? "" : "locked"}">${head}${txt}${field}${st}</div>`;
 }
@@ -1629,8 +1665,11 @@ function render() {
     return message(`Room ${code}`, waiting, `<div class="skeleton" style="width:70%;margin-top:14px"></div><p class="note" style="margin-top:12px;font-size:13px">Connection: ${esc(Net.paths())}</p><button class="btn" style="margin-top:12px" onclick="location.reload()">Reload</button>`);
   }
   document.body.classList.toggle("theme-deco", deco());
+  document.body.classList.toggle("theme-swiss", BANK && BANK.theme === "swiss");
   if (role === "host") renderHost(); else if (role === "player") renderPlayer(); else renderBoard();
 }
+
+document.addEventListener("input",e=>{if(!e.target.matches("[data-country]"))return;const p=e.target.closest(".country-pair"),h=p.querySelector("[data-pa]");h.value=Array.from(p.querySelectorAll("[data-country]")).map(x=>x.value).join("|");h.dispatchEvent(new Event("input",{bubbles:true}));});
 (async function boot() {
   const q = new URLSearchParams(location.search);
   const room = (q.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");

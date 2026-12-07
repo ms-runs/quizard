@@ -55,6 +55,10 @@ window.QUIZ = {
           "note": "19-3803 TCX",
           "vis": {
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect x=\"15\" y=\"45\" width=\"132\" height=\"220\" fill=\"#625B5C\"/><text x=\"81\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">A</text><rect x=\"162\" y=\"45\" width=\"132\" height=\"220\" fill=\"#8F8982\"/><text x=\"228\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">B</text><rect x=\"309\" y=\"45\" width=\"132\" height=\"220\" fill=\"#694554\"/><text x=\"375\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">C</text><rect x=\"456\" y=\"45\" width=\"132\" height=\"220\" fill=\"#B7A5B5\"/><text x=\"522\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">D</text></svg>"
+          },
+          "answerVis": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 470\"><rect width=\"800\" height=\"470\" fill=\"#f8f7f4\"/><rect x=\"90\" y=\"25\" width=\"620\" height=\"300\" fill=\"#625B5C\"/><text x=\"90\" y=\"370\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#111\">PANTONE 19-3803 TCX</text><text x=\"90\" y=\"425\" font-family=\"Arial,sans-serif\" font-size=\"44\" fill=\"#111\">Plum Kitten</text></svg>",
+            "ratio": "wide"
           }
         },
         {
@@ -84,6 +88,10 @@ window.QUIZ = {
           "note": "17-1349 TCX",
           "vis": {
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect x=\"15\" y=\"45\" width=\"132\" height=\"220\" fill=\"#F5DF4D\"/><text x=\"81\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">A</text><rect x=\"162\" y=\"45\" width=\"132\" height=\"220\" fill=\"#D94F70\"/><text x=\"228\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">B</text><rect x=\"309\" y=\"45\" width=\"132\" height=\"220\" fill=\"#E86800\"/><text x=\"375\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">C</text><rect x=\"456\" y=\"45\" width=\"132\" height=\"220\" fill=\"#00B5A5\"/><text x=\"522\" y=\"305\" text-anchor=\"middle\" font-size=\"28\" font-family=\"Arial\">D</text></svg>"
+          },
+          "answerVis": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 470\"><rect width=\"800\" height=\"470\" fill=\"#f8f7f4\"/><rect x=\"90\" y=\"25\" width=\"620\" height=\"300\" fill=\"#E86800\"/><text x=\"90\" y=\"370\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#111\">PANTONE 17-1349 TCX</text><text x=\"90\" y=\"425\" font-family=\"Arial,sans-serif\" font-size=\"44\" fill=\"#111\">Exuberance</text></svg>",
+            "ratio": "wide"
           }
         },
         {
@@ -197,6 +205,15 @@ window.QUIZ = {
               }
             ],
             "fontCrop": true
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/photos/c89375dcd9a08118.svg",
+            "credit": "Inductiveload, public domain; cropped",
+            "source": "https://commons.wikimedia.org/wiki/File:ArialSpecimen.svg",
+            "cropTop": 20,
+            "cropHeight": 26,
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/8/86/ArialSpecimen.svg",
+            "caption": "Arial — specimen C"
           }
         },
         {
@@ -208,7 +225,14 @@ window.QUIZ = {
             "Swiss Grotesk"
           ],
           "c": 1,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/19b42eb69272be48.svg",
+            "source": "https://commons.wikimedia.org/wiki/File:Neue_Haas_Grotesk.svg",
+            "caption": "Neue Haas Grotesk — the original name of Helvetica.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Neue_Haas_Grotesk.svg"
+          }
         },
         {
           "q": "What is the name of the typeface originally introduced on the London Underground in 1916?",
@@ -267,6 +291,13 @@ window.QUIZ = {
           "note": "Education, agriculture and defence.",
           "vis": {
             "img": "data:image/webp;base64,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"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/dd8530605bc3ecab.svg",
+            "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg",
+            "caption": "The full national flag of Mozambique.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mozambique.svg"
           }
         },
         {
@@ -299,7 +330,11 @@ window.QUIZ = {
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect x=\"15\" y=\"70\" width=\"90\" height=\"180\" fill=\"#002664\"/><rect x=\"105\" y=\"70\" width=\"90\" height=\"180\" fill=\"#FECB00\"/><rect x=\"195\" y=\"70\" width=\"90\" height=\"180\" fill=\"#C60C30\"/><rect x=\"315\" y=\"70\" width=\"90\" height=\"180\" fill=\"#002B7F\"/><rect x=\"405\" y=\"70\" width=\"90\" height=\"180\" fill=\"#FCD116\"/><rect x=\"495\" y=\"70\" width=\"90\" height=\"180\" fill=\"#CE1126\"/><text x=\"150\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"26\">A</text><text x=\"450\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"26\">B</text></svg>"
           },
           "note": "One point per correct country.",
-          "layout": "split"
+          "layout": "split",
+          "answerVis": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect x=\"15\" y=\"70\" width=\"90\" height=\"180\" fill=\"#002664\"/><rect x=\"105\" y=\"70\" width=\"90\" height=\"180\" fill=\"#FECB00\"/><rect x=\"195\" y=\"70\" width=\"90\" height=\"180\" fill=\"#C60C30\"/><rect x=\"315\" y=\"70\" width=\"90\" height=\"180\" fill=\"#002B7F\"/><rect x=\"405\" y=\"70\" width=\"90\" height=\"180\" fill=\"#FCD116\"/><rect x=\"495\" y=\"70\" width=\"90\" height=\"180\" fill=\"#CE1126\"/><text x=\"150\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"26\">Chad</text><text x=\"450\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"26\">Romania</text></svg>",
+            "caption": "Chad (left) and Romania (right)."
+          }
         },
         {
           "q": "According to Guinness World Records, which country has the oldest continuously used national flag?",
@@ -349,7 +384,14 @@ window.QUIZ = {
             "Stockholm, 1912"
           ],
           "c": 2,
-          "note": ""
+          "note": "The 1908 London Olympic course set the 42.195 km distance later standardised in 1921.",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/02d13abebb16bf5b.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Dorando_Pietri_1908.jpg",
+            "caption": "Dorando Pietri at the finish of the 1908 London Olympic marathon.",
+            "credit": "Historical photograph, 1908; public domain via Wikimedia Commons",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Dorando_Pietri_1908.jpg"
+          }
         },
         {
           "q": "At the 1904 Olympic marathon in St Louis, the eventual winner was given egg whites and strychnine. What alcoholic drink was he also given?",
@@ -360,12 +402,19 @@ window.QUIZ = {
             "Rum"
           ],
           "c": 1,
-          "note": "",
+          "note": "Thomas Hicks won the marathon after receiving brandy, egg whites and strychnine. Historical practice, not modern sports nutrition.",
           "vis": {
             "img": "quizzes/miguel-special/assets/photos/026b3cfe408db882.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Marathon_Hicks1904.jpg",
             "credit": "Historical photograph, 1904; Wikimedia Commons",
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/66/Marathon_Hicks1904.jpg"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/e77eb3b79ab2c97a.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Glass_of_brandy.jpg",
+            "caption": "Brandy — given to Thomas Hicks during the race.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_of_brandy.jpg"
           }
         },
         {
@@ -379,7 +428,14 @@ window.QUIZ = {
             "He used a car"
           ],
           "carBonus": true,
-          "note": "Accept travelling part of the course by automobile."
+          "note": "Accept travelling part of the course by automobile.",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/a8ffc3af2f7c1e97.png",
+            "source": "https://commons.wikimedia.org/wiki/File:Fred_Lorz_Cartoon.png",
+            "caption": "A contemporary cartoon about Fred Lorz’s 1904 marathon disqualification.",
+            "credit": "1904 cartoon; public domain via Wikimedia Commons",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Fred_Lorz_Cartoon.png"
+          }
         },
         {
           "q": "Traditionally, what unusual item must first-time Barkley Marathons participants bring as part of their entry fee?",
@@ -390,7 +446,14 @@ window.QUIZ = {
             "A vehicle licence plate"
           ],
           "c": 3,
-          "note": ""
+          "note": "First-time entrants traditionally bring a licence plate from their home state or country.",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/0ddcb9c0a7b213b2.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Licence_plates_Barkley.jpg",
+            "caption": "Licence plates brought by Barkley Marathons runners.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Licence_plates_Barkley.jpg"
+          }
         },
         {
           "q": "Abebe Bikila won the 1960 Olympic marathon in Rome in approximately 2 hours and 15 minutes. What was unusual about his footwear?",
@@ -401,7 +464,14 @@ window.QUIZ = {
             "He wore different shoes on each foot"
           ],
           "c": 1,
-          "note": ""
+          "note": "Bikila won barefoot in Rome in 2:15:16, becoming the first Black African Olympic gold medallist.",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/2a422cc6e26c24c1.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_1960_Olympics.jpg",
+            "caption": "Abebe Bikila running barefoot in the 1960 Rome Olympic marathon.",
+            "credit": "Historical photograph, 1960; see Wikimedia Commons source for credit and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Abebe_Bikila_1960_Olympics.jpg"
+          }
         },
         {
           "q": "How many laps of this standard athletics track would you need to run to complete a full marathon?",
@@ -443,6 +513,13 @@ window.QUIZ = {
             "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_2CV_front.JPG",
             "credit": "Tokumeigakarinoaoshima, CC0",
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Citro%C3%ABn_2CV_front.JPG"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/3210d29a4af4b9fc.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Eggs_and_the_basket.jpg",
+            "caption": "The famous 2CV design brief called for carrying a basket of eggs across a ploughed field.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_and_the_basket.jpg"
           }
         },
         {
@@ -498,7 +575,14 @@ window.QUIZ = {
             ],
             "equalTiles": true
           },
-          "layout": "visual-wide"
+          "layout": "visual-wide",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/photos/f5239c27eb67ba3c.jpg",
+            "credit": "Wikimedia Commons (see source for license)",
+            "source": "https://commons.wikimedia.org/wiki/File:1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg?width=1600",
+            "caption": "Miguel’s choice — the Jaguar E-Type in British racing green."
+          }
         },
         {
           "q": "Which European car manufacturer shares its name and heritage with a company that has been producing pepper mills since 1874?",
@@ -545,10 +629,16 @@ window.QUIZ = {
           "c": 2,
           "note": "Fiat's Lingotto factory in Turin; the rooftop track appeared in The Italian Job (1969).",
           "vis": {
+            "img": "data:image/avif;base64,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",
+            "caption": "Historical aerial photograph supplied by the host.",
+            "portrait": true
+          },
+          "answerVis": {
             "img": "quizzes/miguel-special/assets/photos/5f1033a1b07084b3.jpg",
             "credit": "TuRbO_J, CC BY 2.0",
             "source": "https://commons.wikimedia.org/wiki/File:Old_Fiat_test_track_on_top_of_the_Lingotto_Building_(11203423206).jpg",
-            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Old_Fiat_test_track_on_top_of_the_Lingotto_Building_%2811203423206%29.jpg"
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Old_Fiat_test_track_on_top_of_the_Lingotto_Building_%2811203423206%29.jpg",
+            "caption": "Fiat’s Lingotto rooftop test track in Turin."
           }
         }
       ]
@@ -587,11 +677,12 @@ window.QUIZ = {
           "c": 3,
           "note": "France spans 12 standard time zones when its overseas territories are included.",
           "answerVis": {
-            "img": "quizzes/miguel-special/assets/photos/a84fe6265201942a.svg",
-            "source": "https://commons.wikimedia.org/wiki/File:Blank_map_of_France_with_overseas_territories.svg",
-            "credit": "Wikimedia Commons, CC BY-SA 3.0",
-            "caption": "Metropolitan France and overseas territories",
-            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/65/Blank_map_of_France_with_overseas_territories.svg"
+            "img": "quizzes/miguel-special/assets/reveals/008f4010f1f5a220.png",
+            "source": "https://www.timeanddate.com/time/country-with-the-most-time-zones.html",
+            "credit": "© timeanddate.com",
+            "caption": "France's 12 standard time zones",
+            "wideReveal": true,
+            "remoteImg": "https://c.tadst.com/gfx/600x337/time-zones-in-france.png?1="
           }
         },
         {
@@ -617,7 +708,14 @@ window.QUIZ = {
             "Malawi"
           ],
           "c": 1,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/61aff6db71fc4d0d.svg",
+            "source": "https://commons.wikimedia.org/wiki/File:CHL_orthographic.svg",
+            "caption": "Chile’s narrow ribbon of land along South America's Pacific coast.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/CHL_orthographic.svg"
+          }
         },
         {
           "q": "Which of these European microstates is doubly landlocked, meaning you must cross at least two international borders to reach the sea?",
@@ -649,6 +747,13 @@ window.QUIZ = {
           "note": "Renamed in 1946.",
           "vis": {
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect width=\"600\" height=\"360\" fill=\"#a8c9d8\"/><path d=\"M0 0H600V75H0Z M0 290H600V360H0Z\" fill=\"#e5dfc7\"/><ellipse cx=\"180\" cy=\"180\" rx=\"125\" ry=\"65\" fill=\"#e5dfc7\"/><ellipse cx=\"490\" cy=\"180\" rx=\"100\" ry=\"65\" fill=\"#e5dfc7\"/><path d=\"M120 75V128 M230 75V128 M120 232V290 M230 232V290 M305 180H390 M490 75V115 M490 245V290\" stroke=\"#80654b\" stroke-width=\"12\"/></svg>"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/76ab55469c31b36c.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Kaliningrad_cathedral.JPG",
+            "caption": "Königsberg Cathedral in present-day Kaliningrad.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaliningrad_cathedral.JPG"
           }
         }
       ]
@@ -694,6 +799,13 @@ window.QUIZ = {
             "credit": "663highland, CC BY-SA 2.5",
             "source": "https://commons.wikimedia.org/wiki/File:500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg",
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/4/4c/500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/20f24c1b3b239469.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
+            "caption": "The kingfisher’s streamlined beak inspired the train's nose.",
+            "credit": "Andreas Trepte — see Wikimedia Commons source for licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_Kingfisher_Alcedo_atthis.jpg"
           }
         },
         {
@@ -729,6 +841,13 @@ window.QUIZ = {
             "credit": "Simon Pielow, CC BY-SA 2.0",
             "source": "https://commons.wikimedia.org/wiki/File:Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg",
             "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg?width=800"
+          },
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/0c4064dd6fc2caa2.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Constantinople_late_19th_century.jpg",
+            "caption": "Constantinople in the late nineteenth century — now Istanbul.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople_late_19th_century.jpg"
           }
         },
         {
@@ -785,7 +904,14 @@ window.QUIZ = {
             "Diamond"
           ],
           "c": 1,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/9ca45076b2d36c9f.png",
+            "source": "https://commons.wikimedia.org/wiki/File:Mars_Stadium_Aerial.png",
+            "caption": "An Australian rules football oval from above.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Mars_Stadium_Aerial.png"
+          }
         },
         {
           "q": "Which word describes both a place of religious worship and an area on either side of the forehead?",
@@ -796,7 +922,14 @@ window.QUIZ = {
             "Sanctuary"
           ],
           "c": 2,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/3db1d7fd69221153.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Parthenon.jpg",
+            "caption": "The Parthenon, an ancient temple in Athens.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon.jpg"
+          }
         },
         {
           "q": "In architecture, what is the term for a passage or entrance formed beneath a curved structural opening?",
@@ -807,7 +940,12 @@ window.QUIZ = {
             "Archway"
           ],
           "c": 3,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 470\"><rect width=\"800\" height=\"470\" fill=\"#f8f7f4\"/><rect x=\"140\" y=\"55\" width=\"520\" height=\"360\" fill=\"#d8d0c2\"/><path d=\"M295 415V230a105 105 0 0 1 210 0v185Z\" fill=\"#fff\"/><path d=\"M245 415V230a155 155 0 0 1 310 0v185\" stroke=\"#877968\" stroke-width=\"5\" fill=\"none\"/><g stroke=\"#877968\" stroke-width=\"3\"><path d=\"M295 230 L245 230.00000000000003\"/><path d=\"M302.9926490863149 189.81823960166562 L256.7986724607505 170.68406798341118\"/><path d=\"M325.7537879754125 155.75378797541254 L290.3984489160851 120.39844891608514\"/><path d=\"M359.8182396016656 132.99264908631488 L340.6840679834111 86.79867246075054\"/><path d=\"M400 125 L399.99999999999994 75\"/><path d=\"M440.18176039833446 132.99264908631488 L459.31593201658893 86.79867246075057\"/><path d=\"M474.24621202458746 155.75378797541248 L509.60155108391484 120.39844891608512\"/><path d=\"M497.0073509136851 189.8182396016656 L543.2013275392494 170.68406798341113\"/><path d=\"M505 229.99999999999997 L555 229.99999999999997\"/></g></svg>",
+            "ratio": "wide",
+            "caption": "An archway — an opening beneath a curved arch."
+          }
         },
         {
           "q": "The Statue of Liberty, Nelson's Column and the Washington obelisk are all examples of what type of commemorative structure?",
@@ -818,7 +956,14 @@ window.QUIZ = {
             "Memorial arch"
           ],
           "c": 0,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/0fa63f1a7c394a25.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:The_Washington_Monument%2C_as_viewed_from_the_Lincoln_Memorial.jpg",
+            "caption": "The Washington Monument, Washington, DC.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Washington_Monument%2C_as_viewed_from_the_Lincoln_Memorial.jpg"
+          }
         },
         {
           "q": "In aviation, what is the term for tilting an aircraft sideways around its longitudinal axis when making a turn?",
@@ -829,7 +974,14 @@ window.QUIZ = {
             "Flare"
           ],
           "c": 2,
-          "note": ""
+          "note": "",
+          "answerVis": {
+            "img": "quizzes/miguel-special/assets/reveals/116d743d2be470e0.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:PAC_Cresco_in_flight.jpg",
+            "caption": "An aircraft banking as it turns.",
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/PAC_Cresco_in_flight.jpg"
+          }
         },
         {
           "q": "What connects all five answers from this round?",

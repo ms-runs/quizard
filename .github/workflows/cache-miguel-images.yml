@@ -1,0 +1,61 @@
+name: Cache Miguel quiz images
+on:
+  push:
+    branches: [miguel-visual-fixes-v1]
+    paths: ['.github/workflows/cache-miguel-images.yml']
+permissions:
+  contents: write
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Wikimedia originals with source credits preserved
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, json, hashlib, urllib.request, urllib.parse, concurrent.futures
+          root=pathlib.Path('quizzes/miguel-special')
+          p=root/'quiz.js'
+          bank=json.loads(p.read_text().removeprefix('window.QUIZ = ').strip().removesuffix(';'))
+          assets=root/'assets'/'photos'
+          assets.mkdir(parents=True,exist_ok=True)
+          candidates=[]
+          def visit(v):
+              if not isinstance(v,dict): return
+              u=v.get('img','')
+              if u.startswith(('https://commons.wikimedia.org/','https://upload.wikimedia.org/')):
+                  candidates.append(v)
+              for t in v.get('tiles',[]): visit(t)
+          for r in bank['rounds']:
+              for q in r['questions']:
+                  visit(q.get('vis'));visit(q.get('answerVis'))
+          def download(v):
+              u=v['img']
+              if '/Special:FilePath/' in u:
+                  name=urllib.parse.unquote(urllib.parse.urlparse(u).path.split('/Special:FilePath/',1)[1]).replace(' ','_')
+                  h=hashlib.md5(name.encode()).hexdigest()
+                  u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'QuizardQuizAssets/1.0 (https://github.com/ms-runs/quizard; image attribution preserved)'})
+                  with urllib.request.urlopen(req,timeout=12) as resp:
+                      kind=resp.headers.get_content_type()
+                      ext={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/svg+xml':'.svg','image/gif':'.gif','image/avif':'.avif'}.get(kind)
+                      if not ext: raise ValueError(kind)
+                      data=resp.read(12*1024*1024+1)
+                      if len(data)>12*1024*1024 or len(data)<100: raise ValueError('invalid size')
+                  path=assets/(hashlib.sha256(u.encode()).hexdigest()[:16]+ext)
+                  path.write_bytes(data)
+                  v['remoteImg']=v['img'];v['img']=str(path)
+                  return 'cached '+str(path)
+              except Exception as e: return 'retained remote '+u+' '+str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for msg in pool.map(download,candidates):print(msg)
+          p.write_text('window.QUIZ = '+json.dumps(bank,ensure_ascii=False,indent=2)+';\n')
+          PY
+          git add quizzes/miguel-special
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Cache verified quiz image assets"
+            git push origin HEAD:miguel-visual-fixes-v1
+          fi

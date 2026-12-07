@@ -1,0 +1,59 @@
+name: Cache Miguel reveal images
+on:
+  push:
+    branches: [miguel-answer-reveals-v2]
+    paths: ['.github/workflows/cache-miguel-reveals.yml']
+permissions:
+  contents: write
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache approved answer imagery
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, json, hashlib, urllib.request, urllib.parse, time
+          root=pathlib.Path('quizzes/miguel-special')
+          p=root/'quiz.js'
+          bank=json.loads(p.read_text().removeprefix('window.QUIZ = ').strip().removesuffix(';'))
+          assets=root/'assets'/'reveals'
+          assets.mkdir(parents=True,exist_ok=True)
+          candidates=[]
+          for r in bank['rounds']:
+              for q in r['questions']:
+                  v=q.get('answerVis',{})
+                  if v.get('img','').startswith(('https://commons.wikimedia.org/wiki/Special:FilePath/','https://c.tadst.com/gfx/')):
+                      candidates.append(v)
+          for v in candidates:
+              original=v['img']; u=original
+              if '/Special:FilePath/' in u:
+                  name=urllib.parse.unquote(urllib.parse.urlparse(u).path.split('/Special:FilePath/',1)[1]).replace(' ','_')
+                  h=hashlib.md5(name.encode()).hexdigest()
+                  u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+              for attempt in range(3):
+                  try:
+                      time.sleep(1+attempt*3)
+                      req=urllib.request.Request(u,headers={'User-Agent':'QuizardQuizAssets/1.0 (https://github.com/ms-runs/quizard; educational quiz, source attribution retained)'})
+                      with urllib.request.urlopen(req,timeout=15) as resp:
+                          kind=resp.headers.get_content_type()
+                          ext={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/svg+xml':'.svg','image/gif':'.gif','image/avif':'.avif'}.get(kind)
+                          if not ext: raise ValueError(kind)
+                          data=resp.read(16*1024*1024+1)
+                          if len(data)>16*1024*1024 or len(data)<100: raise ValueError('invalid size')
+                      dest=assets/(hashlib.sha256(u.encode()).hexdigest()[:16]+ext)
+                      dest.write_bytes(data)
+                      v['remoteImg']=original;v['img']=str(dest)
+                      print('cached',dest);break
+                  except Exception as e:
+                      print('attempt',attempt+1,u,str(e))
+              else: print('retained original URL',original)
+          p.write_text('window.QUIZ = '+json.dumps(bank,ensure_ascii=False,indent=2)+';\n')
+          PY
+          git add quizzes/miguel-special
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Cache quiz reveal photos and map"
+            git push origin HEAD:miguel-answer-reveals-v2
+          fi

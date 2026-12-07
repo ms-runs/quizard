@@ -128,12 +128,13 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PapyrusFont.PNG",
+            "img": "quizzes/miguel-special/assets/photos/ffc13e1a23c23a75.png",
             "credit": "Nakamura2828, CC BY-SA 3.0; cropped",
             "source": "https://commons.wikimedia.org/wiki/File:PapyrusFont.PNG",
             "cropTop": 20,
             "cropHeight": 26,
-            "neutralSpecimen": true
+            "neutralSpecimen": true,
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/c/c0/PapyrusFont.PNG"
           }
         },
         {
@@ -163,32 +164,36 @@ window.QUIZ = {
           "vis": {
             "tiles": [
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/8/8f/HelveticaSpecimenCH.png",
+                "img": "quizzes/miguel-special/assets/photos/0ec002e8a408b835.png",
                 "credit": "Dioxaz / GearedBull, public domain; cropped",
                 "source": "https://commons.wikimedia.org/wiki/File:HelveticaSpecimenCH.png",
                 "cropTop": 20,
-                "cropHeight": 26
+                "cropHeight": 26,
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/8/8f/HelveticaSpecimenCH.png"
               },
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/VerdanaSpecimen.svg/500px-VerdanaSpecimen.svg.png",
+                "img": "quizzes/miguel-special/assets/photos/3044ec44bc3cb818.png",
                 "credit": "GearedBull, public domain; cropped",
                 "source": "https://commons.wikimedia.org/wiki/File:VerdanaSpecimen.svg",
                 "cropTop": 20,
-                "cropHeight": 26
+                "cropHeight": 26,
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/VerdanaSpecimen.svg/500px-VerdanaSpecimen.svg.png"
               },
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/8/86/ArialSpecimen.svg",
+                "img": "quizzes/miguel-special/assets/photos/c89375dcd9a08118.svg",
                 "credit": "Inductiveload, public domain; cropped",
                 "source": "https://commons.wikimedia.org/wiki/File:ArialSpecimen.svg",
                 "cropTop": 20,
-                "cropHeight": 26
+                "cropHeight": 26,
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/8/86/ArialSpecimen.svg"
               },
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/6/69/Tahoma.png",
+                "img": "quizzes/miguel-special/assets/photos/a5c7628759517c31.png",
                 "credit": "GearedBull, public domain; cropped",
                 "source": "https://commons.wikimedia.org/wiki/File:Tahoma.png",
                 "cropTop": 20,
-                "cropHeight": 26
+                "cropHeight": 26,
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/69/Tahoma.png"
               }
             ],
             "fontCrop": true
@@ -216,9 +221,10 @@ window.QUIZ = {
           "c": 2,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Victoria_underground_platform_sign.jpg",
+            "img": "quizzes/miguel-special/assets/photos/d30265cc98689fe7.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Victoria_underground_platform_sign.jpg",
-            "credit": "Wikimedia Commons; see source for attribution and license"
+            "credit": "Wikimedia Commons; see source for attribution and license",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Victoria_underground_platform_sign.jpg"
           }
         },
         {
@@ -232,9 +238,10 @@ window.QUIZ = {
           "c": 3,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wingdings.png",
+            "img": "quizzes/miguel-special/assets/photos/b9149986364600f5.png",
             "credit": "Monedula, public domain",
-            "source": "https://commons.wikimedia.org/wiki/File:Wingdings.png"
+            "source": "https://commons.wikimedia.org/wiki/File:Wingdings.png",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wingdings.png"
           }
         }
       ]
@@ -273,9 +280,10 @@ window.QUIZ = {
           "c": 2,
           "note": "The symbol is a triskelion.",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Flag_of_Sicily.svg",
+            "img": "quizzes/miguel-special/assets/photos/e789a910064ed174.svg",
             "credit": "Angelo Romano, public domain",
-            "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sicily.svg"
+            "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sicily.svg",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Flag_of_Sicily.svg"
           }
         },
         {
@@ -354,9 +362,10 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/6/66/Marathon_Hicks1904.jpg",
+            "img": "quizzes/miguel-special/assets/photos/026b3cfe408db882.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Marathon_Hicks1904.jpg",
-            "credit": "Historical photograph, 1904; Wikimedia Commons"
+            "credit": "Historical photograph, 1904; Wikimedia Commons",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/66/Marathon_Hicks1904.jpg"
           }
         },
         {
@@ -430,9 +439,10 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Citro%C3%ABn_2CV_front.JPG",
+            "img": "quizzes/miguel-special/assets/photos/a77595a818cf254c.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_2CV_front.JPG",
-            "credit": "Tokumeigakarinoaoshima, CC0"
+            "credit": "Tokumeigakarinoaoshima, CC0",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Citro%C3%ABn_2CV_front.JPG"
           }
         },
         {
@@ -462,19 +472,22 @@ window.QUIZ = {
           "vis": {
             "tiles": [
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/7/78/1961_Mercedes_Benz_190_SL_-_silver_-_fvr.jpg",
+                "img": "quizzes/miguel-special/assets/photos/1b3266cb25d6005b.jpg",
                 "source": "https://commons.wikimedia.org/wiki/File:1961_Mercedes_Benz_190_SL_-_silver_-_fvr.jpg",
-                "credit": "Wikimedia Commons, CC BY 2.0"
+                "credit": "Wikimedia Commons, CC BY 2.0",
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/7/78/1961_Mercedes_Benz_190_SL_-_silver_-_fvr.jpg"
               },
               {
-                "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dino_246_GT.jpg?width=1600",
+                "img": "quizzes/miguel-special/assets/photos/fe0279cce7fd7aba.jpg",
                 "credit": "Wikimedia Commons (see source for license)",
-                "source": "https://commons.wikimedia.org/wiki/File:Dino_246_GT.jpg"
+                "source": "https://commons.wikimedia.org/wiki/File:Dino_246_GT.jpg",
+                "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Dino_246_GT.jpg?width=1600"
               },
               {
-                "img": "https://commons.wikimedia.org/wiki/Special:FilePath/1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg?width=1600",
+                "img": "quizzes/miguel-special/assets/photos/f5239c27eb67ba3c.jpg",
                 "credit": "Wikimedia Commons (see source for license)",
-                "source": "https://commons.wikimedia.org/wiki/File:1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg"
+                "source": "https://commons.wikimedia.org/wiki/File:1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg",
+                "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg?width=1600"
               },
               {
                 "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/1967_Alfa_Romeo_Giulia_GTA_-_white_-_fvr.jpg",
@@ -736,9 +749,10 @@ window.QUIZ = {
           "c": 2,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/4/43/IKBrunelChains.jpg",
+            "img": "quizzes/miguel-special/assets/photos/1d0c52eb84aec620.jpg",
             "credit": "Robert Howlett, 1857, public domain",
-            "source": "https://commons.wikimedia.org/wiki/File:IKBrunelChains.jpg"
+            "source": "https://commons.wikimedia.org/wiki/File:IKBrunelChains.jpg",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/4/43/IKBrunelChains.jpg"
           }
         }
       ]

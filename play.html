@@ -448,6 +448,28 @@ body.theme-swiss{--bg:#f8f7f4;--s1:#fff;--s2:#e9e9e7;--s3:#ddd;--gold:#d91024;--
 .theme-swiss .country-pair input{width:100%;background:white;color:#111;border:1px solid #777;padding:10px}
 .theme-swiss .country-pair label{font-weight:700}
 
+.theme-swiss .quiz-tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;aspect-ratio:4/3;align-self:center}
+.theme-swiss .quiz-tile{position:relative;margin:0;min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #ccc;background:#fff}
+.theme-swiss .tile-letter{position:absolute;z-index:1;top:0;left:0;background:#0755a5;color:white;font-size:clamp(12px,1.2vw,20px);font-weight:700;padding:3px 8px}
+.theme-swiss .tile-image{height:100%;width:100%;overflow:hidden;position:relative}
+.theme-swiss .tile-image img{width:100%;height:100%;object-fit:contain;display:block}
+.theme-swiss .tile-image.font-crop img{width:145%;height:auto;position:absolute;left:0;top:0;transform:translateY(-20%);filter:grayscale(1)}
+.theme-swiss .quiz-tiles.font-tiles{aspect-ratio:5/2}
+.theme-swiss .crop-spec{display:grid;align-items:center;justify-items:center}
+.theme-swiss .crop-spec-inner{position:relative;width:70%;aspect-ratio:468/430;overflow:hidden}
+.theme-swiss .crop-spec-inner img{width:100%;height:auto;position:absolute;top:0;left:0;transform:translateY(calc(-1 * var(--crop)))}
+.theme-swiss .bbody{background:var(--bg)}
+.theme-swiss .qtext.wide{max-width:none}
+.theme-swiss .pchip .plab{color:#111;background:white}
+.theme-swiss .qline .vis.sm{max-width:320px}
+.theme-swiss .mcq .answer-photo{max-width:40%}
+.theme-swiss .jcard.open,.theme-swiss .jcard.used{background:#f3e4e5;color:#111}
+.theme-swiss .jkb{color:#fff;background:#d91024;border-color:#d91024}
+.theme-swiss .choice:disabled{opacity:.75}
+.theme-swiss .rule,.theme-swiss .sub{color:#333}
+.theme-swiss .btn.pri:hover{background:#b60014;color:white}
+@media(max-height:760px) and (min-width:1000px){.theme-swiss .board .stage.mcq{padding:16px 28px}.theme-swiss .board .mcq .qtext{font-size:clamp(24px,2.8vw,40px)}.theme-swiss .board .opts li{font-size:clamp(16px,1.75vw,25px)}.theme-swiss .board .vis{max-width:32vw;max-height:47vh}.theme-swiss .board .mcqtxt{gap:12px}}
+
 </style>
 </head>
 <body>
@@ -1052,13 +1074,21 @@ function crumb() {
 function visHTML(q, small, r, reveal, qi) {
   const v = q.vis; if (!v) return "";
   const cls = "vis" + (small ? " sm" : ""); const lay = r && r.layout;
+  if (v.tiles) {
+    const tiles = v.tiles.map((item,i)=>`<figure class="quiz-tile"><span class="tile-letter">${LET[i]}</span><div class="tile-image ${v.fontCrop?"font-crop":""}"><img src="${esc(item.img)}" alt="Option ${LET[i]} illustration" referrerpolicy="no-referrer" loading="eager"></div></figure>`).join("");
+    return `<div class="${cls} quiz-tiles ${v.fontCrop?"font-tiles":""}">${tiles}</div>`;
+  }
+  if (v.cropTop !== undefined && v.img) {
+    const crop = Math.max(0,Math.min(50,Number(v.cropTop)||0));
+    return `<div class="${cls} crop-spec"><div class="crop-spec-inner" style="--crop:${crop}%"><img src="${esc(v.img)}" alt="Typeface specimen" referrerpolicy="no-referrer" loading="eager"></div></div>`;
+  }
   if (v.swatch && lay === "pantone") return `<div class="${cls} pchip" role="img" aria-label="Colour swatch"><div class="pcol" style="background:${esc(v.swatch)}"></div><div class="plab"><b>PANTONE</b><span class="pcode num">${reveal && v.code ? esc(v.code) : "?? - ????"}</span><span class="pname">${reveal ? esc(q.a) : "Name this colour"}</span></div></div>`;
   if (v.swatch) return `<div class="${cls} swatch" style="background:${esc(v.swatch)}" role="img" aria-label="Colour swatch"></div>`;
   if (v.font) return `<div class="${cls} spec" role="img" aria-label="Type specimen"><small>Specimen ${qi !== undefined ? "no. " + (qi + 1) : ""}</small><div class="specaa" style="font-family:'${esc(v.font)}',serif">Aa</div><div class="spectx" style="font-family:'${esc(v.font)}',serif">${esc(v.sample || "Pub Quiz Night")}</div><small class="specfoot" style="font-family:'${esc(v.font)}',serif">ABCDEFG abcdefg 0123</small></div>`;
   if (v.flag) return `<div class="${cls} flagbox"><div class="flagin"><img src="https://flagcdn.com/w640/${esc(v.flag)}.png" alt="A national flag" referrerpolicy="no-referrer"></div></div>`;
   if (v.icon) return `<div class="${cls} iconbox" aria-hidden="true">${v.icon}</div>`;
   const imgStyle = v.crop?.zoom ? `width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(${Math.max(1,Math.min(4,Number(v.crop.zoom)||1))});` : "width:100%;height:100%;object-fit:contain;";
-  const inner = v.svg ? v.svg : v.img ? `<img src="${esc(v.img)}" alt="${esc(v.alt || "Quiz illustration")}" style="${imgStyle}" referrerpolicy="no-referrer" loading="lazy">` : "";
+  const inner = v.svg ? v.svg : v.img ? `<img src="${esc(v.img)}" alt="${esc(v.alt || "Quiz illustration")}" style="${imgStyle}" referrerpolicy="no-referrer" loading="eager">` : "";
   if (lay === "gallery") return `<figure class="${cls} gal"><div class="galmat"><div class="galin">${inner}</div></div><figcaption>Exhibit ${qi !== undefined ? qi + 1 : ""}</figcaption></figure>`;
   return `<div class="${cls} svgbox">${inner}</div>`;
 }
@@ -1079,7 +1109,7 @@ function stageHTML(ri0, s0) {
   }
   if (s.t === "q") {
     const q = r.questions[s.qi]; const n = r.questions.length;
-    const label = (s.pre ? s.pre + " · " : "") + (q.connection ? "The secret connection" : r.type === "bonus" ? "The challenge" : r.type === "tiebreak" ? "Closest answer wins" : `Question ${s.qi + 1} of ${n}${s.phase === "answers" ? " · answers" : ""}`);
+    const label = (s.pre ? s.pre + " · " : (BANK.theme==="swiss"?`Round ${ri+1} · ${r.title} · `:"")) + (q.connection ? "The secret connection" : r.type === "bonus" ? "The challenge" : r.type === "tiebreak" ? "Closest answer wins" : `Question ${s.qi + 1} of ${n}${s.phase === "answers" ? " · answers" : ""}`);
     const photo = r.type === "picture" && !q.vis ? `<div class="photo">Look at the host's screen</div>` : "";
     if (q.opts) {
       return `<section class="frame stage mcq ${s.reveal ? "done" : ""} lay-${r.layout || "std"}">${decoTop()}${eb(label)}<div class="mcqrow">${s.reveal && q.answerVis ? `<div class="answer-photo">${visHTML({ vis: q.answerVis }, false, r, true, s.qi)}${q.answerVis.caption ? `<p class="answer-photo-caption">${esc(q.answerVis.caption)}</p>` : ""}</div>` : q.vis ? visHTML(q, false, r, s.reveal, s.qi) : ""}<div class="mcqtxt"><p class="qtext ${q.vis ? "" : "wide"}">${esc(q.q)}</p>${optsHTML(q, s.reveal)}${s.reveal && r.revealNotes && q.note ? `<p class="fact-reveal"><strong>${esc(r.revealHeading || "THERE AIN’T NO WAY!")}</strong> ${esc(q.note)}</p>` : ""}</div></div></section>`;
@@ -1535,7 +1565,7 @@ function qlineHTML(r, ri, qi, past) {
     return `<div class="qline ${past?"past":""}">${head}${visHTML(q,true,r,false,qi)}${txt}<div class="country-pair"><datalist id="${lid}">${["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czechia","Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"].map(n=>'<option value="'+esc(n)+'"></option>').join("")}</datalist>${["African country","European country"].map((n,i)=>`<label>${n}<input list="${lid}" data-country="${i}" ${open?"":"disabled"} value="${esc(vals[i]||"")}" placeholder="Start typing a country…" autocomplete="off"></label>`).join("")}<input type="hidden" data-pa="${ri}|${qi}" value="${esc(v)}"></div>${st}</div>`;
   }
   const field = r.type === "bonus" ? `<textarea data-fk="a-${ri}-${qi}" data-pa="${ri}|${qi}" ${open ? "" : "disabled"} aria-label="${label}" placeholder="One station per line">${esc(v)}</textarea>` : `<input data-fk="a-${ri}-${qi}" data-pa="${ri}|${qi}" ${open ? "" : "disabled"} aria-label="${label}" autocomplete="off" autocapitalize="sentences" value="${esc(v)}" placeholder="${q.connection ? "What links the answers?" : ""}">`;
-  return `<div class="qline ${past ? "past" : ""} ${q.connection ? "conn" : ""} ${open ? "" : "locked"}">${head}${txt}${field}${st}</div>`;
+  return `<div class="qline ${past ? "past" : ""} ${q.connection ? "conn" : ""} ${open ? "" : "locked"}">${head}${q.vis&&!past?visHTML(q,true,r,false,qi):""}${txt}${field}${st}</div>`;
 }
 function reviewSummaryHTML() {
   const c = reviewCur(); const ph = c.rv.phase;

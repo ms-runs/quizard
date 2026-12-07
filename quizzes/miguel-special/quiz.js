@@ -227,10 +227,11 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Neue_Haas_Grotesk.svg",
+            "img": "quizzes/miguel-special/assets/reveals/19b42eb69272be48.svg",
             "source": "https://commons.wikimedia.org/wiki/File:Neue_Haas_Grotesk.svg",
             "caption": "Neue Haas Grotesk — the original name of Helvetica.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Neue_Haas_Grotesk.svg"
           }
         },
         {
@@ -292,10 +293,11 @@ window.QUIZ = {
             "img": "data:image/webp;base64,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"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mozambique.svg",
+            "img": "quizzes/miguel-special/assets/reveals/dd8530605bc3ecab.svg",
             "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg",
             "caption": "The full national flag of Mozambique.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mozambique.svg"
           }
         },
         {
@@ -384,10 +386,11 @@ window.QUIZ = {
           "c": 2,
           "note": "The 1908 London Olympic course set the 42.195 km distance later standardised in 1921.",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dorando_Pietri_1908.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/02d13abebb16bf5b.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Dorando_Pietri_1908.jpg",
             "caption": "Dorando Pietri at the finish of the 1908 London Olympic marathon.",
-            "credit": "Historical photograph, 1908; public domain via Wikimedia Commons"
+            "credit": "Historical photograph, 1908; public domain via Wikimedia Commons",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Dorando_Pietri_1908.jpg"
           }
         },
         {
@@ -407,10 +410,11 @@ window.QUIZ = {
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/66/Marathon_Hicks1904.jpg"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_of_brandy.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/e77eb3b79ab2c97a.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Glass_of_brandy.jpg",
             "caption": "Brandy — given to Thomas Hicks during the race.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_of_brandy.jpg"
           }
         },
         {
@@ -426,10 +430,11 @@ window.QUIZ = {
           "carBonus": true,
           "note": "Accept travelling part of the course by automobile.",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Fred_Lorz_Cartoon.png",
+            "img": "quizzes/miguel-special/assets/reveals/a8ffc3af2f7c1e97.png",
             "source": "https://commons.wikimedia.org/wiki/File:Fred_Lorz_Cartoon.png",
             "caption": "A contemporary cartoon about Fred Lorz’s 1904 marathon disqualification.",
-            "credit": "1904 cartoon; public domain via Wikimedia Commons"
+            "credit": "1904 cartoon; public domain via Wikimedia Commons",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Fred_Lorz_Cartoon.png"
           }
         },
         {
@@ -443,10 +448,11 @@ window.QUIZ = {
           "c": 3,
           "note": "First-time entrants traditionally bring a licence plate from their home state or country.",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Licence_plates_Barkley.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/0ddcb9c0a7b213b2.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Licence_plates_Barkley.jpg",
             "caption": "Licence plates brought by Barkley Marathons runners.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Licence_plates_Barkley.jpg"
           }
         },
         {
@@ -460,10 +466,11 @@ window.QUIZ = {
           "c": 1,
           "note": "Bikila won barefoot in Rome in 2:15:16, becoming the first Black African Olympic gold medallist.",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Abebe_Bikila_1960_Olympics.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/2a422cc6e26c24c1.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_1960_Olympics.jpg",
             "caption": "Abebe Bikila running barefoot in the 1960 Rome Olympic marathon.",
-            "credit": "Historical photograph, 1960; see Wikimedia Commons source for credit and licence"
+            "credit": "Historical photograph, 1960; see Wikimedia Commons source for credit and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Abebe_Bikila_1960_Olympics.jpg"
           }
         },
         {
@@ -508,10 +515,11 @@ window.QUIZ = {
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Citro%C3%ABn_2CV_front.JPG"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_and_the_basket.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/3210d29a4af4b9fc.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Eggs_and_the_basket.jpg",
             "caption": "The famous 2CV design brief called for carrying a basket of eggs across a ploughed field.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_and_the_basket.jpg"
           }
         },
         {
@@ -669,11 +677,12 @@ window.QUIZ = {
           "c": 3,
           "note": "France spans 12 standard time zones when its overseas territories are included.",
           "answerVis": {
-            "img": "https://c.tadst.com/gfx/600x337/time-zones-in-france.png?1=",
+            "img": "quizzes/miguel-special/assets/reveals/008f4010f1f5a220.png",
             "source": "https://www.timeanddate.com/time/country-with-the-most-time-zones.html",
             "credit": "© timeanddate.com",
             "caption": "France's 12 standard time zones",
-            "wideReveal": true
+            "wideReveal": true,
+            "remoteImg": "https://c.tadst.com/gfx/600x337/time-zones-in-france.png?1="
           }
         },
         {
@@ -701,10 +710,11 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/CHL_orthographic.svg",
+            "img": "quizzes/miguel-special/assets/reveals/61aff6db71fc4d0d.svg",
             "source": "https://commons.wikimedia.org/wiki/File:CHL_orthographic.svg",
             "caption": "Chile’s narrow ribbon of land along South America's Pacific coast.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/CHL_orthographic.svg"
           }
         },
         {
@@ -739,10 +749,11 @@ window.QUIZ = {
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#faf9f6\"/><rect width=\"600\" height=\"360\" fill=\"#a8c9d8\"/><path d=\"M0 0H600V75H0Z M0 290H600V360H0Z\" fill=\"#e5dfc7\"/><ellipse cx=\"180\" cy=\"180\" rx=\"125\" ry=\"65\" fill=\"#e5dfc7\"/><ellipse cx=\"490\" cy=\"180\" rx=\"100\" ry=\"65\" fill=\"#e5dfc7\"/><path d=\"M120 75V128 M230 75V128 M120 232V290 M230 232V290 M305 180H390 M490 75V115 M490 245V290\" stroke=\"#80654b\" stroke-width=\"12\"/></svg>"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaliningrad_cathedral.JPG",
+            "img": "quizzes/miguel-special/assets/reveals/76ab55469c31b36c.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Kaliningrad_cathedral.JPG",
             "caption": "Königsberg Cathedral in present-day Kaliningrad.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaliningrad_cathedral.JPG"
           }
         }
       ]
@@ -790,10 +801,11 @@ window.QUIZ = {
             "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/4/4c/500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_Kingfisher_Alcedo_atthis.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/20f24c1b3b239469.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
             "caption": "The kingfisher’s streamlined beak inspired the train's nose.",
-            "credit": "Andreas Trepte — see Wikimedia Commons source for licence"
+            "credit": "Andreas Trepte — see Wikimedia Commons source for licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_Kingfisher_Alcedo_atthis.jpg"
           }
         },
         {
@@ -831,10 +843,11 @@ window.QUIZ = {
             "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg?width=800"
           },
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople_late_19th_century.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/0c4064dd6fc2caa2.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Constantinople_late_19th_century.jpg",
             "caption": "Constantinople in the late nineteenth century — now Istanbul.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople_late_19th_century.jpg"
           }
         },
         {
@@ -893,10 +906,11 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mars_Stadium_Aerial.png",
+            "img": "quizzes/miguel-special/assets/reveals/9ca45076b2d36c9f.png",
             "source": "https://commons.wikimedia.org/wiki/File:Mars_Stadium_Aerial.png",
             "caption": "An Australian rules football oval from above.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Mars_Stadium_Aerial.png"
           }
         },
         {
@@ -910,10 +924,11 @@ window.QUIZ = {
           "c": 2,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/3db1d7fd69221153.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Parthenon.jpg",
             "caption": "The Parthenon, an ancient temple in Athens.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon.jpg"
           }
         },
         {
@@ -943,10 +958,11 @@ window.QUIZ = {
           "c": 0,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Washington_Monument%2C_as_viewed_from_the_Lincoln_Memorial.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/0fa63f1a7c394a25.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:The_Washington_Monument%2C_as_viewed_from_the_Lincoln_Memorial.jpg",
             "caption": "The Washington Monument, Washington, DC.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Washington_Monument%2C_as_viewed_from_the_Lincoln_Memorial.jpg"
           }
         },
         {
@@ -960,10 +976,11 @@ window.QUIZ = {
           "c": 2,
           "note": "",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/PAC_Cresco_in_flight.jpg",
+            "img": "quizzes/miguel-special/assets/reveals/116d743d2be470e0.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:PAC_Cresco_in_flight.jpg",
             "caption": "An aircraft banking as it turns.",
-            "credit": "Wikimedia Commons — source and licence"
+            "credit": "Wikimedia Commons — source and licence",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/PAC_Cresco_in_flight.jpg"
           }
         },
         {

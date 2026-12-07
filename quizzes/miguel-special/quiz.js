@@ -490,9 +490,10 @@ window.QUIZ = {
                 "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/1967_Jaguar_E_Type_Series_1_1-2_Coupe_(16006279685).jpg?width=1600"
               },
               {
-                "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/1967_Alfa_Romeo_Giulia_GTA_-_white_-_fvr.jpg",
+                "img": "quizzes/miguel-special/assets/photos/154d92c9ec7e2b6f.jpg",
                 "source": "https://commons.wikimedia.org/wiki/File:1967_Alfa_Romeo_Giulia_GTA_-_white_-_fvr.jpg",
-                "credit": "Wikimedia Commons; see source for attribution and license"
+                "credit": "Wikimedia Commons; see source for attribution and license",
+                "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/c/cb/1967_Alfa_Romeo_Giulia_GTA_-_white_-_fvr.jpg"
               }
             ],
             "equalTiles": true
@@ -510,9 +511,10 @@ window.QUIZ = {
           "c": 0,
           "note": "",
           "answerVis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/0/00/Peugeot_pepper_mill.jpg",
+            "img": "quizzes/miguel-special/assets/photos/6dbc539c5d195ad0.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Peugeot_pepper_mill.jpg",
-            "credit": "SKopp; see Wikimedia Commons license"
+            "credit": "SKopp; see Wikimedia Commons license",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/0/00/Peugeot_pepper_mill.jpg"
           }
         },
         {
@@ -526,9 +528,10 @@ window.QUIZ = {
           "c": 2,
           "note": "",
           "answerVis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Lamborghini_tractors.jpg",
+            "img": "quizzes/miguel-special/assets/photos/5053e01ca18d5958.jpg",
             "source": "https://commons.wikimedia.org/wiki/File:Lamborghini_tractors.jpg",
-            "credit": "High Contrast; see Wikimedia Commons license"
+            "credit": "High Contrast; see Wikimedia Commons license",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Lamborghini_tractors.jpg"
           }
         },
         {
@@ -542,9 +545,10 @@ window.QUIZ = {
           "c": 2,
           "note": "Fiat's Lingotto factory in Turin; the rooftop track appeared in The Italian Job (1969).",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Old_Fiat_test_track_on_top_of_the_Lingotto_Building_%2811203423206%29.jpg",
+            "img": "quizzes/miguel-special/assets/photos/5f1033a1b07084b3.jpg",
             "credit": "TuRbO_J, CC BY 2.0",
-            "source": "https://commons.wikimedia.org/wiki/File:Old_Fiat_test_track_on_top_of_the_Lingotto_Building_(11203423206).jpg"
+            "source": "https://commons.wikimedia.org/wiki/File:Old_Fiat_test_track_on_top_of_the_Lingotto_Building_(11203423206).jpg",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Old_Fiat_test_track_on_top_of_the_Lingotto_Building_%2811203423206%29.jpg"
           }
         }
       ]
@@ -583,10 +587,11 @@ window.QUIZ = {
           "c": 3,
           "note": "France spans 12 standard time zones when its overseas territories are included.",
           "answerVis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/6/65/Blank_map_of_France_with_overseas_territories.svg",
+            "img": "quizzes/miguel-special/assets/photos/a84fe6265201942a.svg",
             "source": "https://commons.wikimedia.org/wiki/File:Blank_map_of_France_with_overseas_territories.svg",
             "credit": "Wikimedia Commons, CC BY-SA 3.0",
-            "caption": "Metropolitan France and overseas territories"
+            "caption": "Metropolitan France and overseas territories",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/6/65/Blank_map_of_France_with_overseas_territories.svg"
           }
         },
         {
@@ -626,9 +631,10 @@ window.QUIZ = {
           "note": "Liechtenstein is surrounded by Switzerland and Austria, both landlocked. Uzbekistan is the only other doubly landlocked country.",
           "a": "Liechtenstein",
           "answerVis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Europe_map_liechtenstein.png",
+            "img": "quizzes/miguel-special/assets/photos/54b12fb73f405f56.png",
             "source": "https://commons.wikimedia.org/wiki/File:Europe_map_liechtenstein.png",
-            "credit": "Theeuro, public domain"
+            "credit": "Theeuro, public domain",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Europe_map_liechtenstein.png"
           }
         },
         {
@@ -667,9 +673,10 @@ window.QUIZ = {
           "c": 0,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/0/08/Paris-Lyon-b.jpg",
+            "img": "quizzes/miguel-special/assets/photos/412635734fc95316.jpg",
             "credit": "Didier Duforest, CC BY-SA 4.0",
-            "source": "https://commons.wikimedia.org/wiki/File:Paris-Lyon-b.jpg"
+            "source": "https://commons.wikimedia.org/wiki/File:Paris-Lyon-b.jpg",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/0/08/Paris-Lyon-b.jpg"
           }
         },
         {
@@ -683,9 +690,10 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/4/4c/500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg",
+            "img": "quizzes/miguel-special/assets/photos/7b28c30c19d602e0.jpg",
             "credit": "663highland, CC BY-SA 2.5",
-            "source": "https://commons.wikimedia.org/wiki/File:500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg"
+            "source": "https://commons.wikimedia.org/wiki/File:500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/4/4c/500_Series_Shinkansen_JR_Shin-Osaka_Sta01bs5s2400.jpg"
           }
         },
         {
@@ -717,9 +725,10 @@ window.QUIZ = {
           "c": 2,
           "note": "Modern-day Istanbul.",
           "vis": {
-            "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg?width=800",
+            "img": "quizzes/miguel-special/assets/photos/b3bc6d4d79443d4a.jpg",
             "credit": "Simon Pielow, CC BY-SA 2.0",
-            "source": "https://commons.wikimedia.org/wiki/File:Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg"
+            "source": "https://commons.wikimedia.org/wiki/File:Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg",
+            "remoteImg": "https://commons.wikimedia.org/wiki/Special:FilePath/Pullman_Orient_Express_-_Etoile_du_Nord%2C_interior_2.jpg?width=800"
           }
         },
         {
@@ -733,9 +742,10 @@ window.QUIZ = {
           "c": 1,
           "note": "",
           "vis": {
-            "img": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Stephenson_-_The_Rocket.JPG",
+            "img": "quizzes/miguel-special/assets/photos/16ef81bc30b91a63.jpg",
             "credit": "Colindla, Wikimedia Commons",
-            "source": "https://commons.wikimedia.org/wiki/File:Stephenson_-_The_Rocket.JPG"
+            "source": "https://commons.wikimedia.org/wiki/File:Stephenson_-_The_Rocket.JPG",
+            "remoteImg": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Stephenson_-_The_Rocket.JPG"
           }
         },
         {
